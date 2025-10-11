@@ -1,0 +1,16 @@
+Django>=4.2
+requests
+python-dateutil
+iommi>=3.0
+pytz
+python-dotenv
+psycopg2-binary
+
+# Testing
+pytest==8.4.2
+pytest-base-url==2.1.0
+pytest-playwright==0.7.1
+playwright==1.48.0   # match latest stable version
+
+# Other dependencies you might need
+pluggy==1.6.0

@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ISS Overpass Events</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .form-row { margin-bottom: 8px; display:flex; flex-wrap: wrap; gap:8px; align-items:center; }
+    label { min-width: 120px; }
+    input, select { padding:6px; font-size:14px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f3f3f3; }
+    .meta { margin-top: 8px; color: #555; }
+    .btn { padding:6px 10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>ISS Overpass Events</h1>
+
+  <form method="get" action=".">
+    <div class="form-row">
+      <label for="id">NORAD ID:</label>
+      <input id="id" name="id" type="number" value="{{ request.GET.id|default:'25544' }}" min="1">
+
+      <!-- <label for="from_time">From (local):</label>
+      <input id="from_time" name="from_time" type="datetime-local" value="{{ filters.from_time }}">
+
+      <label for="to_time">To (local):</label>
+      <input id="to_time" name="to_time" type="datetime-local" value="{{ filters.to_time }}"> -->
+
+      <label for="location">Location:</label>
+      <select id="location" name="location">
+        <option value="">-- all --</option>
+        {% for l in locations %}
+          <option value="{{ l }}" {% if filters.location == l %}selected{% endif %}>{{ l }}</option>
+        {% endfor %}
+      </select>
+
+      <button class="btn" type="submit">Filter</button>
+      <a class="btn" href="." style="margin-left:8px">Reset</a>
+    </div>
+  </form>
+  
+  <!-- <div style="margin-top: 10px; margin-bottom: 10px;">
+  <a href="{% url 'download_table_json' %}" class="btn" style="margin-left: 8px;">Download JSON </a>
+  </div> -->
+
+  
+
+  <div class="meta">Showing {{ total }} result{% if total != 1 %}s{% endif %}.</div>
+
+  <table aria-label="ISS passes">
+    <thead>
+      <tr>
+        <th>Location</th>
+        <th>Start (local)</th>
+        <th>End (local)</th>
+        <th>Max Elevation (deg)</th>
+        <th>Duration (s)</th>
+        <th>Visibility</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if rows %}
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.location }}</td>
+            <td>{{ r.start_local }}</td>
+            <td>{{ r.end_local }}</td>
+            <td>{{ r.max_elevation }}</td>
+            <td>{{ r.duration }}</td>
+            <td>{{ r.visibility }}</td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="6">No records found.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</body>
+</html>
