@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+*.sqlite3
+
+# Environment
+.env
+
+# Playwright
+playwright/.local-browsers
+
+# Docker
+*.log
